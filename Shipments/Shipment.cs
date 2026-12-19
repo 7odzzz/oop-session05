@@ -94,6 +94,10 @@ namespace Lec_5_Oop_Assigment.Shipments
         #region CTOR
         static Shipment()
         {
+            Console.WriteLine("=====================================");
+            Console.WriteLine("Smart Delivery Management System ");
+           
+            
             Console.WriteLine("=====================================\n");
             Console.WriteLine("Shipment System Initialized ");
             Console.WriteLine("\n=====================================");
@@ -110,26 +114,25 @@ namespace Lec_5_Oop_Assigment.Shipments
             Weight = 1;
             DeliveryFee = 50;
             Destination = new DeliveryAddress(); //default address
-            TrackingStatus = "Preparing";
             TotalShipmentsCreated++; 
         }
 
-        public Shipment(string? trackingCode, string? description, decimal weight, decimal deliveryFee, DeliveryAddress destination, string trackingStatus) : this(trackingCode) // init with default values
+        public Shipment(string? trackingCode, string? description, decimal weight, decimal deliveryFee, DeliveryAddress destination) : this(trackingCode) // init with default values
         {
             Description = description;
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination;
-            TrackingStatus = trackingStatus;
         }
 
         #endregion
 
 
         #region Mehtods
+        public abstract void PrintShipment();
+
         public void UpdateDeliveryFee(decimal newFee) => DeliveryFee = newFee > 0 ? newFee : DeliveryFee;
 
-        public abstract void PrintShipment();
 
 
         // version 1 : replaces the weight
@@ -165,10 +168,6 @@ namespace Lec_5_Oop_Assigment.Shipments
 
         public Shipment CopyShipment(Shipment shipment) // shipment object kolo b null
         {
-            Console.WriteLine("===================================");
-            Console.WriteLine("Object Copying");
-            Console.WriteLine("===================================\n");
-            
             if (shipment is null) 
             {
               Console.WriteLine($"Shipment  Cannot be null");
@@ -183,14 +182,14 @@ namespace Lec_5_Oop_Assigment.Shipments
 
         public Shipment ShallowCopy()
         {
-            return (Shipment) MemberwiseClone(); // Return shallow copy
+            return (Shipment) /*this. [with it or not both are same]*/ MemberwiseClone(); // Return shallow copy
         }
 
         public Shipment DeepCopy()
         {
-            // 1. user defined implement
+            // 1. User defined implement
             // 2. IClonable
-            // 3. serialization
+            // 3. Serialization
 
             Shipment shipment = (Shipment)MemberwiseClone(); // akhdna shallow copy
 
@@ -199,15 +198,33 @@ namespace Lec_5_Oop_Assigment.Shipments
 
         }
 
-        partial void OnTrackingStatusChanged(string newStatus)
-        {
-            Console.WriteLine($"Tracking status changed to: {newStatus}");
-        }
+        //partial void OnTrackingStatusChanged(string newStatus)
+        //{
+        //    Console.WriteLine($"Tracking status changed to: {newStatus}");
+        //}
+
         public static int GetTotalShipmentsCreated()
         {
             return TotalShipmentsCreated;
 
         }
+
+        // Must be the same Method 
+        public partial void OnTrackingStatusChanged(Shipment shipment, string newStatus)
+        {
+            if (shipment is null)
+            {
+                Console.WriteLine($"Shipment Doesnt Exist and Cannot Update TrackingStatus! ");
+                return;
+            }
+            shipment.TrackingStatus = newStatus; 
+            Console.WriteLine($"[ {shipment.GetType().Name} ] is Updated and it's {newStatus}");
+
+
+
+        }
+
+
         #endregion
 
     }

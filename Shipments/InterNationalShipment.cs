@@ -17,6 +17,8 @@ namespace Lec_5_Oop_Assigment.Shipments
 
 
         #region PROP
+
+        public override string TrackingStatus { get; protected set; } = "DELIVERED";
         public string? DestinationCountry
 
         {
@@ -59,7 +61,7 @@ namespace Lec_5_Oop_Assigment.Shipments
 
         public InterNationalShipment(string? trackingCode, string? description,
                 decimal weight, decimal deliveryFee, DeliveryAddress destination,
-                 string? destinationCountry, decimal customsFee ,string trackingStatus) : base(trackingCode, description, weight, deliveryFee, destination,trackingStatus)
+                 string? destinationCountry, decimal customsFee ) : base(trackingCode, description, weight, deliveryFee, destination)
         {
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
@@ -87,7 +89,7 @@ namespace Lec_5_Oop_Assigment.Shipments
 
         public string GetTrackingStatus()
         {
-            return $"{GetType().Name} [ {TrackingCode} ] Has Been Delivered ";
+            return $"{TrackingStatus}";
         }
 
         public decimal CalculateInsurance()

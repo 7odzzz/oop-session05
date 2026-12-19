@@ -8,6 +8,8 @@ namespace Lec_5_Oop_Assigment.Shipments
     internal class StandardShipment : Shipment , ITrackable , IInsurable
     {
         #region PROP
+        public override string TrackingStatus { get; protected set; } = "IN TRANSIT";
+        
         public override decimal EstimatedCost
         {
             get { return DeliveryFee + (Weight * 5); }
@@ -21,7 +23,7 @@ namespace Lec_5_Oop_Assigment.Shipments
         #region CTOR
         
         public StandardShipment(string? trackingCode, string? description, decimal weight,
-            decimal deliveryFee, DeliveryAddress destination,string trackingStatus) : base(trackingCode, description, weight, deliveryFee, destination, trackingStatus)
+            decimal deliveryFee, DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
         { }
 
         #endregion
@@ -47,7 +49,7 @@ namespace Lec_5_Oop_Assigment.Shipments
 
         public string GetTrackingStatus()
         {
-            return $"{GetType().Name} [ {TrackingCode} ] Is READY";
+            return $"{TrackingStatus}";
         }
 
         #endregion

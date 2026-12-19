@@ -26,7 +26,7 @@ namespace Lec_5_Oop_Assigment.Shipments
             // tracking status is Delivered. 
             if (shipment is ITrackable trackable)
             {
-                if (trackable.GetTrackingStatus().Contains("Has Been Delivered") )
+                if (trackable.GetTrackingStatus().Contains("DELIVERED") )
                     return true;
                
             }

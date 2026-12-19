@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Lec 5 Oop Assigment")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b96bb6e1a8e565ae4d5e939fcf8f6444204bd80")]
 [assembly: System.Reflection.AssemblyProductAttribute("Lec 5 Oop Assigment")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Lec 5 Oop Assigment")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

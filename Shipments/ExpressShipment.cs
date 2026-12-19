@@ -18,6 +18,8 @@ namespace Lec_5_Oop_Assigment.Shipments
 
         #region PROP
 
+        public override string TrackingStatus { get; protected set; } = "OUT FOR DELIVERY";
+
         public decimal ExtraFee
         {
             get { return extraFee; }
@@ -42,7 +44,7 @@ namespace Lec_5_Oop_Assigment.Shipments
         #region CTOR
 
         public ExpressShipment(string? trackingCode) : base(trackingCode) { }
-        public ExpressShipment(string? trackingCode, string? description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee , string trackingStatus) : base(trackingCode, description, weight, deliveryFee, destination,trackingStatus)
+        public ExpressShipment(string? trackingCode, string? description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee) : base(trackingCode, description, weight, deliveryFee, destination)
         {
             ExtraFee = extraFee;
         }
@@ -71,7 +73,7 @@ namespace Lec_5_Oop_Assigment.Shipments
 
         public string GetTrackingStatus()
         {
-            return $"{GetType().Name} [ {TrackingCode} ] Is Out OF Delivery";
+            return $"{TrackingStatus}";
         }
 
         public decimal CalculateInsurance()
